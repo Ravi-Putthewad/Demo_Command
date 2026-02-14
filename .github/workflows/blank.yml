@@ -1,0 +1,40 @@
+name: FireFlink API Execution
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  execute-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run FireFlink API Request
+        run: |
+          curl --location "https://app.v3.fireflink.com/dashboardexecution/optimize/v3/public/cicd/default-machine" \
+          --header "Content-Type: application/json" \
+          --data-raw '{
+            "suiteId": "SUITE_873e3040-2951-4278-beae-883b425fffa6",
+            "waitConfig": {
+              "captureScreenshots": "failedSteps",
+              "captureVideos": "notCapture",
+              "delayBetweenSteps": "2",
+              "delayBetweenStepsUnit": "Seconds",
+              "explicitWait": "20",
+              "explicitWaitUnit": "Seconds",
+              "implicitWait": "10",
+              "implicitWaitUnit": "Seconds",
+              "terminateScriptIfTakesMoreTime": "5",
+              "terminateScriptUnit": "Minutes",
+              "terminateSuiteIfTakesMoreTime": "2",
+              "terminateSuiteUnit": "Hours"
+            },
+            "licenseId": "LIC26219",
+            "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJNTnNvS1VYQkxLS3BPblpWUUxaZWhwcGhobHdJSldCYUF4dDRkaXMwNlcwIn0.eyJleHAiOjE3NzExNDY2MzAsImlhdCI6MTc3MTA2MDIzMCwianRpIjoib25ydG5hOmIyZTNmZGM4LWVkNmEtNGIyNi04MmQzLWJlMzIxZDIzZWI3MCIsImlzcyI6Imh0dHBzOi8vYXBwLnYzLmZpcmVmbGluay5jb206MzAxMDEvcmVhbG1zL0ZpcmVGbGluayIsInN1YiI6ImY6ODg5MjliMDAtNzNiOC00NzRmLWJiYmMtZGIyZTFhM2UwNzk4OnJhdmkuYkBmaXJlZmxpbmsuY29tIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoidGFyZ2V0LWNsaWVudCIsInNpZCI6ImI4MTI1YWUyLTg0ZmEtNDg0OS04YzU1LTQwMmU0MDcwMTFkMCIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwic2NvcGUiOiJwcm9maWxlIGVtYWlsIiwiY3VycmVudExpY2Vuc2VJZCI6IkxJQzI2MjE5IiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJjdXJyZW50UHJpdmlsZWdlIjoiQWRtaW4iLCJmdWxsTmFtZSI6IlJhdmkiLCJhY3RpdmF0aW9uU3RhdHVzIjoiQUNUSVZFIiwicHJpdmlsZWdlIjoiQWRtaW4iLCJsaWNlbnNlTmFtZSI6ImZpcmUtZmxpbmstTElDMjYyMTkiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJSYXZpIiwidXNlck5hbWUiOiJyYXZpLmJAZmlyZWZsaW5rLmNvbSIsImJpbGxpbmdDeWNsZSI6IkhhbGZZZWFybHkiLCJpZCI6IlVTUjEwMTUwMzMyIiwibGljZW5zZUlkIjoiTElDMjYyMTkiLCJlbWFpbCI6InJhdmkuYkBmaXJlZmxpbmsuY29tIn0.IGqOBZL8MxD9ErYdZfM8123uMhBc7D7JcD-aMKRoT-_tGLq7FPlBl2QUCtc29bvc9mZmlGhjZj_EZVUn84SY3FK65ADrvg18qMpiuNBlOZxj4fcNW2j3Kyyq-ImiaoObben4bKYsknWXPa86jM_I7gVMoureAdv27uJXTw9LZX7r67iwG7i7LZhoxMrpG_dN5CTwmMIzKeK7kZ5LPWUWXRYciRNqIm9Yl_epMqs5-FUiw3C2LX28qUMoKa27dHPVF5Dgvahv4iyFsIS_8rfs4H3MYaMvDzSQEql-d7XSA7Ih9M0b_6WJGxUxmKN9xhvRaJujiwiH5KDK0od1it0VeA",
+            "projectId": "PJT1515"
+          }'
